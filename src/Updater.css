@@ -1,0 +1,10 @@
+.updates { position: fixed; bottom: 12px; right: 16px; }
+.updates button { font-size: 13px; padding: 8px 12px; }
+.updates dialog { width: min(380px, 80vw); padding: 26px; border: none; border-radius: 18px; background: #fffaf4; color: #43251c; }
+.updates dialog::backdrop { background: #23180eb0; }
+.updates strong { font-size: 12px; letter-spacing: .1em; }
+.updates p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.updates progress { width: 100%; accent-color: #874326; }
+.updates footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.updates footer button + button { background: #78391d; color: white; }
+.updates button:disabled { opacity: .65; cursor: wait; }

@@ -1,56 +1,7 @@
-# React + TypeScript + Vite
+# Dulce Ana
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Proyecto inicial de escritorio con Tauri 2 y React. Incluye la pantalla de ejemplo y el actualizador para Windows x64. Las funciones de la versión Electron no están migradas.
 
-Currently, two official plugins are available:
+Con Node 24, Rust y los requisitos de Tauri instalados, ejecutá `npm install` y `npm run tauri dev`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname
-  }
-};
-```
-
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
-
-button
-input
-checkbox
-toggle
-togglegroup
-table
-contexmenu
-scrollarea
-sheet
-label
-breadcrumb
-form
-alertdialog
-tooltip
-card
-separator
-badge
-toast
-select
-switch
-skeleton
-tabs
-sonner
-textarea
-radiogroup
+Ver [actualizaciones firmadas](ACTUALIZACIONES.md) para configurar y publicar versiones.
