@@ -11,7 +11,7 @@ jobs:
     runs-on: windows-latest
     env:
       DULCEANA_RELEASES: sebacolladott/dulceana
-      DULCEANA_PUBLIC_KEY: ${{ vars.DULCEANA_PUBLIC_KEY }}
+      DULCEANA_PUBLIC_KEY: 'dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDg2N0NFQ0Y1ODMwQjczNzMKUldSemN3dUQ5ZXg4aGhXZkJZbUNhekpjMU1KV2tOUjdmOFVoSjhnRW1JMDZvK2JoWHJkSk0ranIK'
     steps:
       - uses: actions/checkout@v4
         with:

@@ -27,3 +27,7 @@ dist-ssr
 *.key.pub
 .env
 
+
+.firma.local/
+latest.json
+*.dpapi
