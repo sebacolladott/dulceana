@@ -1,0 +1,39 @@
+name: Empaquetar Windows
+on:
+  push:
+    branches: [distribucion-windows]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 4859c3fc0f028d0f8540e7e133fbeaebdfed7887
+          path: fuente
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - working-directory: fuente
+        shell: pwsh
+        run: |
+          $config = Get-Content src-tauri/release.json -Raw | ConvertFrom-Json
+          $env:DULCEANA_PUBLIC_KEY = $config.plugins.updater.pubkey
+          npm install --no-audit
+          if ($LASTEXITCODE) { exit 1 }
+          npm run tauri build -- --bundles nsis
+          if ($LASTEXITCODE) { exit 1 }
+      - shell: bash
+        run: |
+          mkdir partes
+          cp fuente/src-tauri/target/release/bundle/nsis/*-setup.exe paquete.exe
+          sha256sum paquete.exe > partes/hash.txt
+          split -b 90000 -d -a 3 paquete.exe partes/parte
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add partes
+          git commit -m "Preparar instalador v0.1.0 para firma local"
+          git push origin HEAD:distribucion-windows
